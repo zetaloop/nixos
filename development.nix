@@ -14,6 +14,7 @@
 
   home.packages = with pkgs; [
     llvmPackages_latest.clang
+    llvmPackages_latest.clang-tools
     llvmPackages_latest.llvm
     llvmPackages_latest.lld
     llvmPackages_latest.lldb
