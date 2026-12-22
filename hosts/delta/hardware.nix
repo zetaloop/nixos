@@ -22,6 +22,8 @@ in
   hardware.cpu.intel.updateMicrocode = true;
   hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
 
+  services.btrfs.autoScrub.enable = true;
+
   fileSystems = {
     "/" = root // {
       options = [ "compress=zstd:1" ];
