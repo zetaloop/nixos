@@ -1,4 +1,9 @@
-{ pkgs, zetaloop, ... }:
+{
+  pkgs,
+  cachyos,
+  zetaloop,
+  ...
+}:
 {
   imports = [
     ./hardware.nix
@@ -17,7 +22,7 @@
       configurationLimit = 10;
     };
     loader.efi.canTouchEfiVariables = true;
-    kernelPackages = pkgs.linuxPackages_latest;
+    kernelPackages = cachyos.legacyPackages.x86_64-linux.linuxPackages-cachyos-latest-lto-x86_64-v3;
     tmp.cleanOnBoot = true;
   };
 
@@ -43,10 +48,14 @@
   };
 
   nix = {
-    settings.experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
+    settings = {
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+      substituters = [ "https://cache.lantian.pub/lantian" ];
+      trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ];
+    };
     optimise.automatic = true;
   };
 

@@ -1,6 +1,7 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    cachyos.url = "github:xddxdd/nix-cachyos-kernel/release";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -16,13 +17,14 @@
   outputs =
     {
       nixpkgs,
+      cachyos,
       home-manager,
       zetaloop,
       ...
     }:
     {
       nixosConfigurations.Delta = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit zetaloop; };
+        specialArgs = { inherit cachyos zetaloop; };
         modules = [
           home-manager.nixosModules.home-manager
           ./hosts/delta
