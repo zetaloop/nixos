@@ -7,6 +7,7 @@
 {
   imports = [
     ./hardware.nix
+    ./waynergy.nix
     zetaloop.nixosModules.overcast
   ];
 
