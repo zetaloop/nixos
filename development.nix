@@ -61,6 +61,8 @@ in
     nixd
     shellcheck
 
+    tools.codex
+
     android-tools
     apktool
     jadx
