@@ -1,5 +1,7 @@
 { lib, pkgs, ... }:
 {
+  imports = [ ./development.nix ];
+
   home.stateVersion = "27.05";
 
   home.packages = with pkgs; [

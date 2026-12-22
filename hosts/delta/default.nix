@@ -12,6 +12,7 @@
 
   system.stateVersion = "27.05";
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.overlays = [ zetaloop.overlays.latest ];
   networking.hostName = "Delta";
   time.timeZone = "Asia/Shanghai";
   i18n.defaultLocale = "zh_CN.UTF-8";

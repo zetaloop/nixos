@@ -1,0 +1,51 @@
+{ config, pkgs, ... }:
+{
+  home.sessionPath = [
+    "${config.home.homeDirectory}/.local/bin"
+    "${config.home.homeDirectory}/.cargo/bin"
+    "${config.home.homeDirectory}/go/bin"
+  ];
+
+  programs.pnpm.enable = true;
+  programs.java = {
+    enable = true;
+    package = pkgs.jdk_latest;
+  };
+
+  home.packages = with pkgs; [
+    llvmPackages_latest.clang
+    llvmPackages_latest.llvm
+    llvmPackages_latest.lld
+    llvmPackages_latest.lldb
+    gdb
+    nasm
+    cmake
+    gnumake
+    ninja
+    pkg-config
+    protobuf
+    sccache
+
+    rustup
+    nodejs_latest
+    bun
+    deno
+    python3_latest
+    python-launcher
+    uv
+    ruff
+    ty
+    go
+    gup
+    golangci-lint
+    (maven.override { jdk_headless = config.programs.java.package; })
+    zig
+    ruby_latest
+    lua
+
+    actionlint
+    nixd
+    shellcheck
+    tombi
+  ];
+}
