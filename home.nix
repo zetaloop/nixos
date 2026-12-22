@@ -74,6 +74,11 @@
     };
   };
 
+  programs.mergiraf = {
+    enable = true;
+    enableGitIntegration = true;
+  };
+
   programs.zsh = {
     enable = true;
     enableCompletion = false;
