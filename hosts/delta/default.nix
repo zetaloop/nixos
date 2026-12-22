@@ -24,6 +24,15 @@
   services.thermald.enable = true;
   services.fwupd.enable = true;
 
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    settings.publish = {
+      disable-publishing = false;
+      publish-addresses = true;
+    };
+  };
+
   services.openssh.enable = true;
 
   nix = {
