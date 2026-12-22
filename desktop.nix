@@ -1,4 +1,12 @@
 { pkgs, zetaloop, ... }:
+let
+  # Deskflow needs libportal 0.10 or later for Wayland clipboard sharing.
+  libportal = pkgs.libportal.overrideAttrs (prev: {
+    version = "0.11.0";
+    src = prev.src.override { sha256 = "sha256-9p1YniRgPxHGaV8hRwIyYaIrXDcXboq3kKHZ6xrJn70="; };
+    patches = [ ]; # The Qt 6.9 fix is upstream.
+  });
+in
 {
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
@@ -23,7 +31,7 @@
   programs.localsend.enable = true;
 
   environment.systemPackages = with pkgs; [
-    deskflow
+    (deskflow.override { inherit libportal; })
     gnomeExtensions.appindicator
     libreoffice
     rustdesk-flutter
