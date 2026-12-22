@@ -41,9 +41,21 @@
       "wheel"
       "networkmanager"
     ];
+    shell = pkgs.zsh;
   };
 
   programs.git.enable = true;
+  programs.zsh = {
+    enable = true;
+    promptInit = "PROMPT='%F{green}%n@%m%f %F{yellow}%~%f %# '";
+  };
+  programs.nix-ld.enable = true;
+
+  home-manager = {
+    useGlobalPkgs = true;
+    users.zetaloop = import ../../home.nix;
+  };
+
   environment.systemPackages = with pkgs; [
     gh
     nixfmt
