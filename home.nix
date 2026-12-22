@@ -21,10 +21,13 @@
     fd
     file
     jq
+    pciutils
     ripgrep
     sqlite
     tmux
     unzip
+    usbutils
+    wayland-utils
     wget
     yq-go
     zip
