@@ -58,6 +58,12 @@
       };
       init.defaultBranch = "main";
       core.quotepath = false;
+      credential = lib.genAttrs [ "https://github.com" "https://gist.github.com" ] (_: {
+        helper = [
+          ""
+          "!gh auth git-credential"
+        ];
+      });
       interactive.diffFilter = "delta --color-only";
       pager = {
         diff = "delta --color-only --paging=never";
