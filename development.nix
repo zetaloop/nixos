@@ -30,7 +30,7 @@
     nodejs_latest
     bun
     deno
-    python3_latest
+    (python3_latest.withPackages (ps: [ ps.tkinter ]))
     python-launcher
     uv
     ruff
