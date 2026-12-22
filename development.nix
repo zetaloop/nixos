@@ -48,5 +48,9 @@
     nixd
     shellcheck
     tombi
+
+    android-tools
+    apktool
+    jadx
   ];
 }
