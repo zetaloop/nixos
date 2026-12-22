@@ -14,7 +14,10 @@ in
     "${config.home.homeDirectory}/go/bin"
   ];
 
-  programs.pnpm.enable = true;
+  programs.pnpm = {
+    enable = true;
+    package = tools.pnpm;
+  };
   programs.java = {
     enable = true;
     package = pkgs.jdk_latest;
