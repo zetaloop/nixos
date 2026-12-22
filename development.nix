@@ -14,6 +14,10 @@ in
     "${config.home.homeDirectory}/go/bin"
   ];
 
+  home.sessionSearchVariables.PKG_CONFIG_PATH =
+    with pkgs;
+    map (pkg: "${lib.getDev pkg}/lib/pkgconfig") (lib.closePropagation [ fontconfig ]);
+
   programs.pnpm = {
     enable = true;
     package = tools.pnpm;
