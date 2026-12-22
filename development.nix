@@ -47,7 +47,6 @@
     actionlint
     nixd
     shellcheck
-    tombi
 
     android-tools
     apktool
