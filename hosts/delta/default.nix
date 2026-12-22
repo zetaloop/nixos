@@ -1,7 +1,8 @@
-{ pkgs, ... }:
+{ pkgs, zetaloop, ... }:
 {
   imports = [
     ./hardware.nix
+    zetaloop.nixosModules.overcast
   ];
 
   system.stateVersion = "27.05";
@@ -34,6 +35,12 @@
   };
 
   services.openssh.enable = true;
+
+  services.overcast.enable = true;
+  networking.proxy = {
+    default = "http://127.0.0.1:10808";
+    noProxy = "localhost,127.0.0.1,::1,.local";
+  };
 
   nix = {
     settings.experimental-features = [
