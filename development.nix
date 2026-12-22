@@ -36,7 +36,7 @@
     ruff
     ty
     go
-    gup
+    gogup
     golangci-lint
     (maven.override { jdk_headless = config.programs.java.package; })
     zig
