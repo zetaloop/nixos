@@ -52,5 +52,11 @@
     android-tools
     apktool
     jadx
+
+    capa
+    flare-floss
+    ipsw
+    rizin
+    wabt
   ];
 }
