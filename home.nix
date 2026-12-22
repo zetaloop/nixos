@@ -4,6 +4,11 @@
 
   home.stateVersion = "27.05";
 
+  xdg.userDirs = {
+    enable = true;
+    createDirectories = true;
+  };
+
   home.packages = with pkgs; [
     aria2
     ast-grep
