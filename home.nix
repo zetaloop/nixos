@@ -80,4 +80,18 @@
       eval "$(${pkgs.zsh-patina}/bin/zsh-patina activate)"
     '';
   };
+
+  dconf.settings = {
+    "org/gnome/shell".enabled-extensions = [ pkgs.gnomeExtensions.appindicator.extensionUuid ];
+    "org/gnome/desktop/input-sources".sources = [
+      (lib.hm.gvariant.mkTuple [
+        "xkb"
+        "us"
+      ])
+      (lib.hm.gvariant.mkTuple [
+        "ibus"
+        "libpinyin"
+      ])
+    ];
+  };
 }

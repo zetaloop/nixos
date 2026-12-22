@@ -6,14 +6,29 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-  };
 
-  outputs = { nixpkgs, home-manager, ... }: {
-    nixosConfigurations.Delta = nixpkgs.lib.nixosSystem {
-      modules = [
-        home-manager.nixosModules.home-manager
-        ./hosts/delta
-      ];
+    zetaloop = {
+      url = "github:zetaloop/zetaloop";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
+
+  outputs =
+    {
+      nixpkgs,
+      home-manager,
+      zetaloop,
+      ...
+    }:
+    {
+      nixosConfigurations.Delta = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit zetaloop; };
+        modules = [
+          home-manager.nixosModules.home-manager
+          ./hosts/delta
+          ./desktop.nix
+          ./edge.nix
+        ];
+      };
+    };
 }

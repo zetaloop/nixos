@@ -39,7 +39,28 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "zetaloop": "zetaloop"
+      }
+    },
+    "zetaloop": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797856118,
+        "narHash": "sha256-5T8lpG1gDiKJKXd+IHQ7IhKGkgCeuGmj6DGEYQbzpnA=",
+        "owner": "zetaloop",
+        "repo": "zetaloop",
+        "rev": "b7b249015105c4e1e6335966d25d944824f84b9c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zetaloop",
+        "repo": "zetaloop",
+        "type": "github"
       }
     }
   },
