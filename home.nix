@@ -98,11 +98,37 @@
     enable = true;
     enableCompletion = false;
     autosuggestion.enable = true;
-    shellAliases.ls = "eza --group-directories-first --classify=auto";
-    initContent = lib.mkAfter ''
-      setopt autocd extendedglob interactivecomments
+    envExtra = ''
+      typeset -U path fpath
+      setopt interactivecomments
       unsetopt equals nomatch
+
+      alias repo='cd ~/Repo'
+      alias lib='cd ~/Lib'
+      alias open=xdg-open
+      alias cls=clear
+      alias clip=wl-copy
+      alias no=gnome-text-editor
+      o() { open "''${@:-.}"; }
+      c() { code "''${@:-.}"; }
+
+      alias s=ls
+      ls() {
+        if (( ''${argv[(I)--stdin]} )); then
+          eza --group-directories-first --classify=auto "$@"
+        else
+          eza --stdin --group-directories-first --classify=auto "$@" <<< .
+        fi
+      }
+    '';
+    initContent = lib.mkAfter ''
+      unalias ls
+      setopt autocd extendedglob
       bindkey -e
+      bindkey '^[[1;5D' backward-word
+      bindkey '^[[1;5C' forward-word
+      bindkey '^H' backward-kill-word
+      bindkey '^[[3;5~' kill-word
       eval "$(${pkgs.zsh-patina}/bin/zsh-patina activate)"
     '';
   };
