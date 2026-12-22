@@ -30,6 +30,12 @@
   services.thermald.enable = true;
   services.fwupd.enable = true;
 
+  services.power-profiles-daemon.enable = true;
+  systemd.services.power-profiles-daemon = {
+    wantedBy = [ "graphical.target" ];
+    serviceConfig.ExecStartPost = "${pkgs.power-profiles-daemon}/bin/powerprofilesctl set performance";
+  };
+
   services.scx-loader = {
     enable = true;
     config = {
