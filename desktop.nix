@@ -29,15 +29,20 @@ in
   fonts.packages = [ zetaloop.packages.${pkgs.stdenv.hostPlatform.system}.font-all ];
 
   programs.localsend.enable = true;
+  xdg.terminal-exec.enable = true;
 
   environment.systemPackages = with pkgs; [
     (deskflow.override { inherit libportal; })
+    desktop-file-utils
     gnomeExtensions.appindicator
+    libnotify
     libreoffice
+    libsecret
     rustdesk-flutter
     siyuan
     vscode
     wl-clipboard
     xpipe
+    zenity
   ];
 }
