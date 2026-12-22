@@ -30,6 +30,14 @@
   services.thermald.enable = true;
   services.fwupd.enable = true;
 
+  services.scx-loader = {
+    enable = true;
+    config = {
+      default_sched = "scx_lavd";
+      default_mode = "LowLatency";
+    };
+  };
+
   services.avahi = {
     enable = true;
     nssmdns4 = true;
