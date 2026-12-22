@@ -21,6 +21,22 @@
         "type": "github"
       }
     },
+    "ejfkdev": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797854352,
+        "narHash": "sha256-on8ZSjmQy39f+Ap6kAQ5FkCwKRgVDfr+AP/7vOI954g=",
+        "owner": "ejfkdev",
+        "repo": "release-automation",
+        "rev": "f8d041b21a75c4c149820876962f484017c73b39",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ejfkdev",
+        "repo": "release-automation",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -132,16 +148,17 @@
     },
     "zetaloop": {
       "inputs": {
+        "ejfkdev": "ejfkdev",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1797951078,
-        "narHash": "sha256-ampJlVTUPxY4l6G8Vh4S9ztHHHTs3Fw0KgRO/+5cIYk=",
+        "lastModified": 1797957365,
+        "narHash": "sha256-DcrInfEyuZ2lJ2XqZYhXupOdKAQ7cK5fyjgCZRqhYgk=",
         "owner": "zetaloop",
         "repo": "zetaloop",
-        "rev": "850a28d822557e5855d083287a74ff85e26ae31a",
+        "rev": "bf3c429fd45f0b7b73985bab6b443279ea2e03b1",
         "type": "github"
       },
       "original": {

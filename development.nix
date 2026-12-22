@@ -40,6 +40,10 @@
     gogup
     golangci-lint
     (maven.override { jdk_headless = config.programs.java.package; })
+    (dotnetCorePackages.combinePackages [
+      dotnet-sdk_latest
+      dotnet-runtime_10
+    ])
     zig
     ruby_latest
     lua
