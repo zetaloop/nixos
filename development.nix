@@ -1,4 +1,12 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  zetaloop,
+  ...
+}:
+let
+  tools = zetaloop.packages.${pkgs.stdenv.hostPlatform.system};
+in
 {
   home.sessionPath = [
     "${config.home.homeDirectory}/.local/bin"
@@ -55,11 +63,22 @@
     android-tools
     apktool
     jadx
+    tools.avdroot
+    tools.ddc
+    tools.jcdc
 
     capa
     flare-floss
     ipsw
     rizin
     wabt
+    tools.cpp2il
+    tools.dae
+    tools.detect-it-easy
+    tools.dj
+    tools.ilspycmd
+    tools.jd
+    tools.pycdc
+    tools.udf
   ];
 }

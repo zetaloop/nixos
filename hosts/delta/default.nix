@@ -99,6 +99,7 @@
 
   home-manager = {
     useGlobalPkgs = true;
+    extraSpecialArgs = { inherit zetaloop; };
     users.zetaloop = import ../../home.nix;
   };
 
