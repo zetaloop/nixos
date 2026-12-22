@@ -94,6 +94,34 @@
     vimAlias = true;
   };
 
+  programs.ghostty = {
+    enable = true;
+    settings = {
+      theme = "light:One Half Light,dark:One Half Dark";
+      font-family = "Maple Mono Normal NF CN";
+      background-opacity = 0.6;
+      background-blur = true;
+      window-theme = "ghostty";
+      gtk-titlebar-style = "tabs";
+      window-width = 120;
+      window-height = 30;
+      window-padding-x = 6;
+      window-padding-y = 1;
+      window-padding-balance = true;
+      window-padding-color = "extend";
+      window-new-tab-position = "end";
+      shell-integration-features = "sudo,ssh-env";
+      copy-on-select = false;
+      selection-clear-on-copy = true;
+      keybind = [
+        "performable:ctrl+c=copy_to_clipboard"
+        "ctrl+v=paste_from_clipboard"
+        "ctrl+t=new_tab"
+        "ctrl+w=close_surface"
+      ];
+    };
+  };
+
   programs.zsh = {
     enable = true;
     enableCompletion = false;
@@ -135,6 +163,14 @@
 
   dconf.settings = {
     "org/gnome/shell".enabled-extensions = [ pkgs.gnomeExtensions.appindicator.extensionUuid ];
+    "org/gnome/settings-daemon/plugins/media-keys".custom-keybindings = [
+      "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/terminal/"
+    ];
+    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/terminal" = {
+      name = "打开终端";
+      command = "xdg-terminal-exec";
+      binding = "<Super>r";
+    };
     "org/gnome/desktop/input-sources".sources = [
       (lib.hm.gvariant.mkTuple [
         "xkb"
