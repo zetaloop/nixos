@@ -21,6 +21,7 @@ in
   };
 
   home.packages = with pkgs; [
+    (lib.hiPrio gcc)
     llvmPackages_latest.clang
     llvmPackages_latest.clang-tools
     llvmPackages_latest.llvm
