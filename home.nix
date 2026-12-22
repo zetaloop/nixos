@@ -89,6 +89,11 @@
     enableGitIntegration = true;
   };
 
+  programs.neovim = {
+    enable = true;
+    vimAlias = true;
+  };
+
   programs.zsh = {
     enable = true;
     enableCompletion = false;
