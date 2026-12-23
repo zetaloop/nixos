@@ -1,6 +1,8 @@
 {
+  lib,
   pkgs,
   cachyos,
+  ghostty,
   zetaloop,
   ...
 }:
@@ -13,7 +15,17 @@
 
   system.stateVersion = "27.05";
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.overlays = [ zetaloop.overlays.latest ];
+  nixpkgs.overlays = [
+    zetaloop.overlays.latest
+    ghostty.overlays.default
+    (_: prev: {
+      ghostty = prev.ghostty.overrideAttrs (old: {
+        zigBuildFlags = map (
+          flag: if lib.hasPrefix "-Dcpu=" flag then "-Dcpu=raptorlake" else flag
+        ) old.zigBuildFlags;
+      });
+    })
+  ];
   networking.hostName = "Delta";
   time.timeZone = "Asia/Shanghai";
   i18n.defaultLocale = "zh_CN.UTF-8";

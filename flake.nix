@@ -3,6 +3,12 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     cachyos.url = "github:xddxdd/nix-cachyos-kernel/release";
 
+    ghostty = {
+      url = "github:ghostty-org/ghostty/tip";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -18,13 +24,14 @@
     {
       nixpkgs,
       cachyos,
+      ghostty,
       home-manager,
       zetaloop,
       ...
     }:
     {
       nixosConfigurations.Delta = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit cachyos zetaloop; };
+        specialArgs = { inherit cachyos ghostty zetaloop; };
         modules = [
           home-manager.nixosModules.home-manager
           ./hosts/delta

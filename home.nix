@@ -99,7 +99,7 @@
     settings = {
       theme = "light:One Half Light,dark:One Half Dark";
       font-family = "Maple Mono Normal NF CN";
-      background-opacity = 0.6;
+      background-opacity = 0.8;
       background-blur = true;
       window-theme = "ghostty";
       gtk-titlebar-style = "tabs";
