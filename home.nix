@@ -141,7 +141,7 @@
       c() { code "''${@:-.}"; }
 
       alias s=ls
-      ls() {
+      function ls {
         if (( ''${argv[(I)--stdin]} )); then
           eza --group-directories-first --classify=auto "$@"
         else
