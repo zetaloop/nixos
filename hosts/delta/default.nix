@@ -69,6 +69,14 @@
 
   services.openssh.enable = true;
 
+  systemd.user.units."org.gnome.Shell@wayland.service.d/virtual-monitor.conf" = {
+    text = ''
+      [Service]
+      ExecStart=
+      ExecStart=${pkgs.gnome-shell}/bin/gnome-shell --mode=wayland --virtual-monitor 3072x1920@60
+    '';
+  };
+
   services.overcast.enable = true;
   networking.proxy = {
     default = "http://127.0.0.1:10808";

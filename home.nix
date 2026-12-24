@@ -9,6 +9,11 @@
     createDirectories = true;
   };
 
+  home.file.".config/monitors.xml" = {
+    source = ./hosts/delta/monitors.xml;
+    force = true;
+  };
+
   home.packages = with pkgs; [
     aria2
     ast-grep
