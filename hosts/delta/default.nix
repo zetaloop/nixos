@@ -69,11 +69,11 @@
 
   services.openssh.enable = true;
 
-  systemd.user.units."org.gnome.Shell@wayland.service.d/virtual-monitor.conf" = {
+  systemd.user.units."org.gnome.Shell@user.service.d/virtual-monitor.conf" = {
     text = ''
       [Service]
       ExecStart=
-      ExecStart=${pkgs.gnome-shell}/bin/gnome-shell --mode=wayland --virtual-monitor 3072x1920@60
+      ExecStart=${pkgs.gnome-shell}/bin/gnome-shell --mode=%i --virtual-monitor 3072x1920@60
     '';
   };
 
