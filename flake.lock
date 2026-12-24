@@ -215,11 +215,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798021830,
-        "narHash": "sha256-0gDhtBYhMEwin8VDpn4HGKY90qj7gAxstkHjJ383hZg=",
+        "lastModified": 1798108913,
+        "narHash": "sha256-Ha0FIaj9gIrtM01gS2aE/rPLDuXNDwuPvzlfh56FyrA=",
         "owner": "zetaloop",
         "repo": "zetaloop",
-        "rev": "eef59e8ea10d53dacbb1768051b282bd1b6468b2",
+        "rev": "e3ad485956967c5a9820d786e433ea5ef336fa56",
         "type": "github"
       },
       "original": {
