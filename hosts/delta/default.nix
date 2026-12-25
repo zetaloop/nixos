@@ -71,6 +71,11 @@
 
   services.openssh.enable = true;
 
+  services.displayManager.autoLogin = {
+    enable = true;
+    user = "zetaloop";
+  };
+
   systemd.user.units."org.gnome.Shell@user.service.d/virtual-monitor.conf" = {
     text = ''
       [Service]
