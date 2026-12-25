@@ -30,6 +30,26 @@ in
 
   programs.localsend.enable = true;
 
+  systemd.services.rustdesk = {
+    description = "RustDesk";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "systemd-user-sessions.service" ];
+    requires = [ "network.target" ];
+    path = [
+      "/run/wrappers"
+      "/run/current-system/sw"
+    ];
+    environment = {
+      PULSE_LATENCY_MSEC = "60";
+      PIPEWIRE_LATENCY = "1024/48000";
+    };
+    serviceConfig = {
+      ExecStart = "${pkgs.rustdesk-flutter}/bin/rustdesk --service";
+      LimitNOFILE = 100000;
+      Restart = "on-failure";
+    };
+  };
+
   xdg.terminal-exec = {
     enable = true;
     settings.default = [ "com.mitchellh.ghostty.desktop" ];
