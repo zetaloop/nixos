@@ -3,6 +3,7 @@
   pkgs,
   cachyos,
   ghostty,
+  gnome-portal-permissions,
   zetaloop,
   ...
 }:
@@ -18,6 +19,7 @@
   nixpkgs.overlays = [
     zetaloop.overlays.latest
     ghostty.overlays.default
+    gnome-portal-permissions.overlays.default
     (_: prev: {
       ghostty = prev.ghostty.overrideAttrs (old: {
         zigBuildFlags = map (

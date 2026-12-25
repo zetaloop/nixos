@@ -2,6 +2,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     cachyos.url = "github:xddxdd/nix-cachyos-kernel/release";
+    gnome-portal-permissions.url = "github:zetaloop/gnome-portal-permissions";
 
     pillow = {
       type = "pypi";
@@ -32,13 +33,21 @@
       nixpkgs,
       cachyos,
       ghostty,
+      gnome-portal-permissions,
       home-manager,
       zetaloop,
       ...
     }:
     {
       nixosConfigurations.Delta = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit cachyos ghostty zetaloop; };
+        specialArgs = {
+          inherit
+            cachyos
+            ghostty
+            gnome-portal-permissions
+            zetaloop
+            ;
+        };
         modules = [
           home-manager.nixosModules.home-manager
           zetaloop.nixosModules.pypi

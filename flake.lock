@@ -115,6 +115,21 @@
         "type": "github"
       }
     },
+    "gnome-portal-permissions": {
+      "locked": {
+        "lastModified": 1798129520,
+        "narHash": "sha256-33SJbhtGsqwjiV1VkShE9dXyHe31qqpJU45HbEvU1Sw=",
+        "owner": "zetaloop",
+        "repo": "gnome-portal-permissions",
+        "rev": "1d2da0058a48886a485a18730d9babc2f44ff3a7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zetaloop",
+        "repo": "gnome-portal-permissions",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -198,6 +213,7 @@
       "inputs": {
         "cachyos": "cachyos",
         "ghostty": "ghostty",
+        "gnome-portal-permissions": "gnome-portal-permissions",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs_2",
         "pillow": "pillow",
