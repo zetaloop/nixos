@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  pypi,
   zetaloop,
   ...
 }:
@@ -47,7 +48,10 @@ in
     nodejs_latest
     bun
     deno
-    (python3_latest.withPackages (ps: [ ps.tkinter ]))
+    (python3_latest.withPackages (ps: [
+      pypi.pillow
+      ps.tkinter
+    ]))
     python-launcher
     uv
     ruff

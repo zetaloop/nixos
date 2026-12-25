@@ -182,12 +182,25 @@
         "type": "github"
       }
     },
+    "pillow": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-KPLAAuhFQ8tZhU6RWPxVMk+b5EsIvRCexblIA7v1FGs=",
+        "type": "file",
+        "url": "https://files.pythonhosted.org/packages/85/11/e46fa0bcc0fc117f1eacc206b3d51f04d583fab328b4b740672d0438d83f/pillow-13.0.0-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+      },
+      "original": {
+        "package": "pillow",
+        "type": "pypi"
+      }
+    },
     "root": {
       "inputs": {
         "cachyos": "cachyos",
         "ghostty": "ghostty",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs_2",
+        "pillow": "pillow",
         "zetaloop": "zetaloop"
       }
     },
@@ -215,11 +228,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798108913,
-        "narHash": "sha256-Ha0FIaj9gIrtM01gS2aE/rPLDuXNDwuPvzlfh56FyrA=",
+        "lastModified": 1798154002,
+        "narHash": "sha256-lnl8gqxiDnYNEdWHqYRYWnGjllGUcRNVGPg96ogPN1k=",
         "owner": "zetaloop",
         "repo": "zetaloop",
-        "rev": "e3ad485956967c5a9820d786e433ea5ef336fa56",
+        "rev": "bf7d34d89301fb4e3049c9e92c79746ee71ed8b5",
         "type": "github"
       },
       "original": {

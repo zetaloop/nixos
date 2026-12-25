@@ -3,6 +3,12 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     cachyos.url = "github:xddxdd/nix-cachyos-kernel/release";
 
+    pillow = {
+      type = "pypi";
+      package = "pillow";
+      flake = false;
+    };
+
     ghostty = {
       url = "github:ghostty-org/ghostty/tip";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -22,6 +28,7 @@
 
   outputs =
     {
+      self,
       nixpkgs,
       cachyos,
       ghostty,
@@ -34,6 +41,13 @@
         specialArgs = { inherit cachyos ghostty zetaloop; };
         modules = [
           home-manager.nixosModules.home-manager
+          zetaloop.nixosModules.pypi
+          (
+            { pkgs, ... }:
+            {
+              home-manager.extraSpecialArgs.pypi = zetaloop.lib.pypi self pkgs.python3_latest;
+            }
+          )
           ./hosts/delta
           ./desktop.nix
           ./edge.nix
