@@ -60,6 +60,9 @@
     };
   };
 
+  # nsncd has no cache to flush. Restarting it during Wi-Fi setup interrupts mDNS lookups.
+  networking.resolvconf.extraConfig = "libc_restart=:";
+
   services.avahi = {
     enable = true;
     nssmdns4 = true;
