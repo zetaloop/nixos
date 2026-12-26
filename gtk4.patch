@@ -1,0 +1,17 @@
+https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/10590
+
+--- a/gdk/wayland/gdksubsurface-wayland.c
++++ b/gdk/wayland/gdksubsurface-wayland.c
+@@ -997,8 +997,12 @@
+ gdk_wayland_subsurface_request_frame (GdkSubsurface *sub)
+ {
+   GdkWaylandSubsurface *self = (GdkWaylandSubsurface *)sub;
+
++  /* The compositor never sends frame callbacks for unmapped subsurfaces. */
++  if (self->texture == NULL)
++    return;
++
+   self->frame_callback = wl_surface_frame (self->surface);
+   wl_proxy_set_queue ((struct wl_proxy *) self->frame_callback, NULL);
+   wl_callback_add_listener (self->frame_callback, &frame_listener, self);
+   wl_surface_commit (self->surface);

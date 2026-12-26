@@ -8,6 +8,15 @@ let
   });
 in
 {
+  system.replaceDependencies.replacements = [
+    {
+      oldDependency = pkgs.gtk4;
+      newDependency = pkgs.gtk4.overrideAttrs (prev: {
+        patches = (prev.patches or [ ]) ++ [ ./gtk4.patch ];
+      });
+    }
+  ];
+
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
