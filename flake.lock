@@ -117,11 +117,11 @@
     },
     "gnome-portal-permissions": {
       "locked": {
-        "lastModified": 1798129520,
-        "narHash": "sha256-33SJbhtGsqwjiV1VkShE9dXyHe31qqpJU45HbEvU1Sw=",
+        "lastModified": 1798309900,
+        "narHash": "sha256-xvxAzPwo5nH5YTWkqm9CGOJ4hFf6iCFx24VBwcmu+/4=",
         "owner": "zetaloop",
         "repo": "gnome-portal-permissions",
-        "rev": "1d2da0058a48886a485a18730d9babc2f44ff3a7",
+        "rev": "3455830ad851b06b2e5a2a586b26af36261d175d",
         "type": "github"
       },
       "original": {
