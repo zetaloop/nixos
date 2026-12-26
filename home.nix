@@ -167,7 +167,10 @@
   };
 
   dconf.settings = {
-    "org/gnome/shell".enabled-extensions = [ pkgs.gnomeExtensions.appindicator.extensionUuid ];
+    "org/gnome/shell" = {
+      always-show-log-out = true;
+      enabled-extensions = [ pkgs.gnomeExtensions.appindicator.extensionUuid ];
+    };
     "org/gnome/settings-daemon/plugins/media-keys".custom-keybindings = [
       "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/terminal/"
     ];
