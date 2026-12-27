@@ -1,0 +1,14 @@
+#!/usr/bin/env nix
+#! nix shell nixpkgs#dpkg nixpkgs#jq --command bash
+set -eu
+
+deb=$(realpath "${1:?Usage: ./update-cat-cursor <file.deb>}")
+if [[ $(dpkg-deb -f "$deb" Package) != cat-cursor || $(dpkg-deb -f "$deb" Architecture) != amd64 ]]; then
+  echo "Expected a Cat Cursor amd64 package" >&2
+  exit 1
+fi
+
+src=$(nix store add --mode flat --name cat-cursor.deb "$deb")
+version=$(dpkg-deb -f "$src" Version)
+hash=$(nix hash file "$src")
+jq -n --arg version "$version" --arg hash "$hash" '{ $version, $hash }' > "$(dirname "$0")/cat-cursor.json"

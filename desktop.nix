@@ -6,6 +6,8 @@
   ...
 }:
 let
+  cat-cursor = import ./cat-cursor.nix pkgs;
+
   # Deskflow needs libportal 0.10 or later for Wayland clipboard sharing.
   libportal = pkgs.libportal.overrideAttrs (prev: {
     version = "0.11.0";
@@ -26,6 +28,8 @@ let
   '';
 in
 {
+  system.extraDependencies = [ cat-cursor.src ];
+
   system.replaceDependencies.replacements = [
     {
       oldDependency = pkgs.gtk4;
@@ -85,6 +89,7 @@ in
   };
 
   environment.systemPackages = with pkgs; [
+    cat-cursor
     (deskflow.override { inherit libportal; })
     desktop-file-utils
     gnomeExtensions.appindicator

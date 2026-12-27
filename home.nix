@@ -169,7 +169,10 @@
   dconf.settings = {
     "org/gnome/shell" = {
       always-show-log-out = true;
-      enabled-extensions = [ pkgs.gnomeExtensions.appindicator.extensionUuid ];
+      enabled-extensions = [
+        pkgs.gnomeExtensions.appindicator.extensionUuid
+        "cat-cursor@catcursor.space"
+      ];
     };
     "org/gnome/settings-daemon/plugins/media-keys".custom-keybindings = [
       "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/terminal/"
