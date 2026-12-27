@@ -10,6 +10,16 @@
       flake = false;
     };
 
+    wanxiang = {
+      url = "file+https://github.com/amzxyz/rime-wanxiang/releases/download/dict-nightly/rime-wanxiang-base.zip";
+      flake = false;
+    };
+
+    wanxiang-grammar = {
+      url = "file+https://github.com/amzxyz/rime-wanxiang-data/releases/download/LTS/wanxiang-lts-zh-hans.gram";
+      flake = false;
+    };
+
     ghostty = {
       url = "github:ghostty-org/ghostty/tip";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -35,6 +45,8 @@
       ghostty,
       gnome-portal-permissions,
       home-manager,
+      wanxiang,
+      wanxiang-grammar,
       zetaloop,
       ...
     }:
@@ -45,6 +57,8 @@
             cachyos
             ghostty
             gnome-portal-permissions
+            wanxiang
+            wanxiang-grammar
             zetaloop
             ;
         };

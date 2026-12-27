@@ -217,6 +217,8 @@
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs_2",
         "pillow": "pillow",
+        "wanxiang": "wanxiang",
+        "wanxiang-grammar": "wanxiang-grammar",
         "zetaloop": "zetaloop"
       }
     },
@@ -234,6 +236,30 @@
         "owner": "nix-systems",
         "repo": "default",
         "type": "github"
+      }
+    },
+    "wanxiang": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-3qwHZ9eIkMSsyJG8MUvAzmcFDiZsFcSuYJfxKmazGOE=",
+        "type": "file",
+        "url": "https://github.com/amzxyz/rime-wanxiang/releases/download/dict-nightly/rime-wanxiang-base.zip"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/amzxyz/rime-wanxiang/releases/download/dict-nightly/rime-wanxiang-base.zip"
+      }
+    },
+    "wanxiang-grammar": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-g9jqw6KJRQYNofPoG4Bc/WOwg7YBmqO/PFFrkZsz64A=",
+        "type": "file",
+        "url": "https://github.com/amzxyz/rime-wanxiang-data/releases/download/LTS/wanxiang-lts-zh-hans.gram"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/amzxyz/rime-wanxiang-data/releases/download/LTS/wanxiang-lts-zh-hans.gram"
       }
     },
     "zetaloop": {

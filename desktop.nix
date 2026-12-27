@@ -1,4 +1,10 @@
-{ pkgs, zetaloop, ... }:
+{
+  pkgs,
+  wanxiang,
+  wanxiang-grammar,
+  zetaloop,
+  ...
+}:
 let
   # Deskflow needs libportal 0.10 or later for Wayland clipboard sharing.
   libportal = pkgs.libportal.overrideAttrs (prev: {
@@ -6,6 +12,18 @@ let
     src = prev.src.override { sha256 = "sha256-9p1YniRgPxHGaV8hRwIyYaIrXDcXboq3kKHZ6xrJn70="; };
     patches = [ ]; # The Qt 6.9 fix is upstream.
   });
+
+  rimeData = pkgs.runCommand "rime-wanxiang" { LANG = "C.UTF-8"; } ''
+    data=$out/share/rime-data
+    mkdir -p "$data"
+    ${pkgs.libarchive}/bin/bsdtar -xf ${wanxiang} -C "$data"
+    ln -s ${wanxiang-grammar} "$data/wanxiang-lts-zh-hans.gram"
+    cp ${./wanxiang.custom.yaml} "$data/wanxiang.custom.yaml"
+
+    # Rime compares the YAML timestamps embedded in each schema with the installed files.
+    touch -r ${wanxiang} "$data"/*.yaml
+    ${pkgs.librime}/bin/rime_deployer --build "$PWD" "$data" "$data/build"
+  '';
 in
 {
   system.replaceDependencies.replacements = [
@@ -33,7 +51,9 @@ in
     pulse.enable = true;
   };
 
-  i18n.inputMethod.ibus.engines = [ pkgs.ibus-engines.libpinyin ];
+  i18n.inputMethod.ibus.engines = [
+    (pkgs.ibus-engines.rime.override { rimeDataPkgs = [ rimeData ]; })
+  ];
 
   fonts.packages = [ zetaloop.packages.${pkgs.stdenv.hostPlatform.system}.font-all ];
 

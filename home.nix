@@ -179,6 +179,10 @@
       command = "xdg-terminal-exec";
       binding = "<Super>r";
     };
+    "org/gnome/desktop/wm/keybindings" = {
+      switch-input-source = [ "<Control>space" ];
+      switch-input-source-backward = [ ];
+    };
     "org/gnome/desktop/input-sources".sources = [
       (lib.hm.gvariant.mkTuple [
         "xkb"
@@ -186,7 +190,7 @@
       ])
       (lib.hm.gvariant.mkTuple [
         "ibus"
-        "libpinyin"
+        "rime"
       ])
     ];
   };

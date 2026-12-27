@@ -1,0 +1,7 @@
+patch:
+  ascii_composer/switch_key: {}
+  switches/@5/reset: 1  # user_predict_reorder
+  super_tips/tips_key: Control+comma
+  key_binder/bindings/+:
+    - { when: has_menu, accept: comma, send: Page_Up }
+    - { when: has_menu, accept: period, send: Page_Down }
