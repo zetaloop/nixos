@@ -90,7 +90,9 @@ in
 
   environment.systemPackages = with pkgs; [
     cat-cursor
-    (deskflow.override { inherit libportal; })
+    ((deskflow.override { inherit libportal; }).overrideAttrs (prev: {
+      patches = (prev.patches or [ ]) ++ [ ./deskflow.patch ];
+    }))
     desktop-file-utils
     gnomeExtensions.appindicator
     libnotify

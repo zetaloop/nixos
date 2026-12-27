@@ -1,0 +1,154 @@
+--- a/src/lib/platform/EiComputer.cpp
++++ b/src/lib/platform/EiComputer.cpp
+@@ -67,6 +67,7 @@
+     } else {
+       m_events->addHandler(EventTypes::EISessionClosed, getEventTarget(), [this](const auto &) {
+         handlePortalSessionClosed();
++        m_portalRemoteDesktop->reconnect();
+       });
+       m_portalRemoteDesktop = new PortalRemoteDesktop(this, m_events);
+       // Create clipboard for remote desktop (secondary computer)
+@@ -943,6 +944,7 @@
+   // Portal may or may not EI_EVENT_DISCONNECT us before sending the DBus Closed
+   // signal. Let's clean up either way.
+   LOG_DEBUG("eis handling portal session closed");
++  stopEmulating();
+   cleanupEi();
+   initEi();
+ }
+@@ -998,6 +1000,11 @@
+       // We must release the xdg-portal InputCapture in case it is still active
+       // so that the cursor is usable and not stuck on the deskflow server.
+       LOG_WARN("disconnected from eis, will afterwards commence attempt to reconnect");
++      if (m_portalRemoteDesktop) {
++        // The portal can disappear without sending Session.Closed.
++        m_portalRemoteDesktop->closeSession();
++        break;
++      }
+       if (m_isPrimary) {
+         LOG_DEBUG("re-allocating portal input capture connection and releasing active captures");
+         if (m_portalInputCapture) {
+@@ -1020,8 +1027,11 @@
+       break;
+     case EI_EVENT_DEVICE_RESUMED:
+       LOG_DEBUG("device %s is resumed", ei_device_get_name(device));
+-      if (!m_isPrimary && m_isOnComputer) {
++      // Devices can resume separately while the pointer stays on this computer.
++      if (!m_isEmulating) {
+         ensureEmulating();
++      } else if (device == m_eiPointer || device == m_eiKeyboard || device == m_eiAbs) {
++        ei_device_start_emulating(device, m_sequenceNumber);
+       }
+       break;
+     case EI_EVENT_KEYBOARD_MODIFIERS:
+--- a/src/lib/platform/PortalRemoteDesktop.cpp
++++ b/src/lib/platform/PortalRemoteDesktop.cpp
+@@ -23,6 +23,7 @@
+       m_events{events},
+       m_portal{xdp_portal_new()}
+ {
++  g_weak_ref_init(&m_eisSession, nullptr);
+   m_glibMainLoop = g_main_loop_new(nullptr, true);
+
+   auto tMethodJob = new TMethodJob<PortalRemoteDesktop>(this, &PortalRemoteDesktop::glibThread);
+@@ -46,6 +47,7 @@
+     m_glibMainLoop = nullptr;
+   }
+
++  g_weak_ref_clear(&m_eisSession);
+   if (m_sessionSignalId)
+     g_signal_handler_disconnect(m_session, m_sessionSignalId);
+   if (m_selectionTransferSignalId)
+@@ -74,17 +76,33 @@
+     g_idle_add(initCallback, this);
+ }
+
++void PortalRemoteDesktop::closeSession()
++{
++  // Close the disconnected session on its GLib context, even if Closed races the EIS event.
++  if (auto session = g_weak_ref_get(&m_eisSession)) {
++    g_main_context_invoke_full(
++        nullptr, G_PRIORITY_DEFAULT,
++        [](gpointer data) -> gboolean {
++          xdp_session_close(XDP_SESSION(data));
++          return G_SOURCE_REMOVE;
++        },
++        session, g_object_unref
++    );
++  }
++}
++
+ void PortalRemoteDesktop::handleSessionClosed(XdpSession *session)
+ {
+   LOG_ERR("portal remote desktop session was closed, reconnecting");
+-  g_signal_handler_disconnect(session, m_sessionSignalId);
+-  m_sessionSignalId = 0;
+-  m_events->addEvent(Event(EventTypes::EISessionClosed, m_computer->getEventTarget()));
++  g_weak_ref_set(&m_eisSession, nullptr);
++  g_signal_handlers_disconnect_by_data(session, this);
++  m_sessionSignalId = m_selectionTransferSignalId = m_selectionOwnerChangedSignalId = 0;
+
+   // gcc warning "Suspicious usage of 'sizeof(A*)'" can be ignored
+   g_clear_object(&m_session);
+
+-  reconnect(1000);
++  // Reinitializing libei replaces the event buffer, so reconnect after that event is handled.
++  m_events->addEvent(Event(EventTypes::EISessionClosed, m_computer->getEventTarget()));
+ }
+
+ void PortalRemoteDesktop::handleSessionStarted(GObject *object, GAsyncResult *res)
+@@ -146,6 +164,7 @@
+   }
+
+   // Socket ownership is transferred to the EiComputer
++  g_weak_ref_set(&m_eisSession, session);
+   m_events->addEvent(Event(EventTypes::EIConnected, m_computer->getEventTarget(), EiComputer::EiConnectInfo::alloc(fd))
+   );
+ }
+@@ -230,15 +249,16 @@
+ void PortalRemoteDesktop::claimClipboard() const
+ {
+ #ifdef HAVE_LIBPORTAL_CLIPBOARD
+-  if (!m_session) {
++  g_autoptr(XdpSession) session = static_cast<XdpSession *>(g_weak_ref_get(&m_eisSession));
++  if (!session) {
+     LOG_DEBUG("portal remote desktop clipboard claim deferred, no session yet");
+     return;
+   }
+-  if (!xdp_session_is_clipboard_enabled(m_session)) {
++  if (!xdp_session_is_clipboard_enabled(session)) {
+     LOG_DEBUG("portal remote desktop clipboard not enabled on session, cannot claim");
+     return;
+   }
+-  PortalClipboard::claimOwnership(m_computer->getClipboardCache(), m_session);
++  PortalClipboard::claimOwnership(m_computer->getClipboardCache(), session);
+ #endif
+ }
+
+--- a/src/lib/platform/PortalRemoteDesktop.h
++++ b/src/lib/platform/PortalRemoteDesktop.h
+@@ -24,6 +24,8 @@
+   ~PortalRemoteDesktop();
+
+   void claimClipboard() const;
++  void closeSession();
++  void reconnect(unsigned int timeout = 1000);
+
+ private:
+   void glibThread(const void *);
+@@ -34,7 +36,6 @@
+   void handleSessionClosed(XdpSession *session);
+   void handleSelectionTransfer(XdpSession *session, const char *mimeType, uint32_t serial) const;
+   void handleSelectionOwnerChanged(XdpSession *session, char **mimeTypes, gboolean isOwner) const;
+-  void reconnect(unsigned int timeout = 1000);
+
+   static void handleSessionClosedCallback(XdpSession *session, gpointer data)
+   {
+@@ -60,6 +61,7 @@
+
+   XdpPortal *m_portal = nullptr;
+   XdpSession *m_session = nullptr;
++  mutable GWeakRef m_eisSession;
+   char *m_sessionRestoreToken = nullptr;
+
+   guint m_sessionSignalId = 0;
