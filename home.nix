@@ -166,6 +166,38 @@
     '';
   };
 
+  systemd.user =
+    let
+      light = "07:00";
+      dark = "17:30";
+    in
+    {
+      services.color-scheme.Service = {
+        Type = "oneshot";
+        ExecStart = pkgs.writeShellScript "color-scheme" ''
+          printf -v now '%(%H:%M)T'
+          if [[ $now < ${light} || ! $now < ${dark} ]]; then
+            scheme=prefer-dark
+          else
+            scheme=default
+          fi
+          ${pkgs.glib}/bin/gsettings set org.gnome.desktop.interface color-scheme "$scheme"
+        '';
+      };
+      timers.color-scheme = {
+        Unit.PartOf = [ "graphical-session.target" ];
+        Install.WantedBy = [ "graphical-session.target" ];
+        Timer = {
+          OnActiveSec = 0;
+          OnCalendar = [
+            light
+            dark
+          ];
+          AccuracySec = "1s";
+        };
+      };
+    };
+
   dconf.settings = {
     "org/gnome/shell" = {
       always-show-log-out = true;
