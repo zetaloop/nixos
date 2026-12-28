@@ -95,6 +95,7 @@
 
   nix = {
     settings = {
+      auto-optimise-store = true;
       experimental-features = [
         "nix-command"
         "flakes"
@@ -102,7 +103,6 @@
       substituters = [ "https://cache.lantian.pub/lantian" ];
       trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ];
     };
-    optimise.automatic = true;
     gc = {
       automatic = true;
       dates = "weekly";
