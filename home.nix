@@ -34,6 +34,7 @@
     usbutils
     wayland-utils
     wget
+    witr
     yq-go
     zip
     _7zz
