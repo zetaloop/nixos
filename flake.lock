@@ -101,11 +101,11 @@
         "zon2nix": "zon2nix"
       },
       "locked": {
-        "lastModified": 1798332345,
-        "narHash": "sha256-4GfWDmNtfVBRXUhPbpZEWTw924WezIUdzmojaBJjAEc=",
+        "lastModified": 1798450750,
+        "narHash": "sha256-MTr0QbeStcHyQpsYUOXmWmu9pFdoUdxvDCUx43Md67c=",
         "owner": "ghostty-org",
         "repo": "ghostty",
-        "rev": "277bf810a6c08c4e8460c2afd7d2d00ce92bfb6d",
+        "rev": "bd736a58a0c0e8218f91a0fc33be3dd91f330b85",
         "type": "github"
       },
       "original": {
@@ -270,11 +270,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798402048,
-        "narHash": "sha256-WSUgC7CHJQ/hUieO9jj/Od9tgOwLzXJD7c5O0xJsaew=",
+        "lastModified": 1798459206,
+        "narHash": "sha256-e3Yts96nwL6UnOJCfL5l1WtIQD1JwPIGdhdXXs5ffSI=",
         "owner": "zetaloop",
         "repo": "zetaloop",
-        "rev": "8d76e37bed61c7c58bb8d9b5290a26d47bbc3a2a",
+        "rev": "09fe4fc54f84d43678ed4039dd4de84bc239ac3a",
         "type": "github"
       },
       "original": {
