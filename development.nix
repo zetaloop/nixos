@@ -17,7 +17,12 @@ in
 
   home.sessionSearchVariables.PKG_CONFIG_PATH =
     with pkgs;
-    map (pkg: "${lib.getDev pkg}/lib/pkgconfig") (lib.closePropagation [ fontconfig ]);
+    map (pkg: "${lib.getDev pkg}/lib/pkgconfig") (
+      lib.closePropagation [
+        fontconfig
+        openssl
+      ]
+    );
 
   programs.pnpm = {
     enable = true;
@@ -40,6 +45,7 @@ in
     cmake
     gnumake
     ninja
+    openssl
     pkg-config
     protobuf
     sccache
